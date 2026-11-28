@@ -1,0 +1,17 @@
+package esprit.tn.autoloc.Service;
+
+import esprit.tn.autoloc.Entities.Agence;
+
+import java.util.List;
+
+public interface IAgenceservice {
+    Agence create(Agence entite);
+
+    Agence findById(Long id);
+
+    List<Agence> findAll();
+
+    Agence update(Long id, Agence entite);
+
+    void deleteById(Long id);
+}
