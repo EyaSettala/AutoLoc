@@ -1,4 +1,4 @@
-package esprit.tn.autoloc.web.controller;
+package esprit.tn.autoloc.Controller;
 
 import esprit.tn.autoloc.Entities.Equipement;
 import esprit.tn.autoloc.Service.IEquipementservice;
@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/equipements")
 @RequiredArgsConstructor
-@Tag(name = "Equipements", description = "Gestion des équipements de véhicules")
+@Tag(name = "Equipements", description = "Gestion des équipements")
 public class EquipementController {
 
     private final IEquipementservice equipementService;

@@ -1,10 +1,10 @@
 package esprit.tn.autoloc.Service;
 
+import esprit.tn.autoloc.DTO.ReservationMapper;
+import esprit.tn.autoloc.DTO.ReservationResponseDto;
 import esprit.tn.autoloc.Entities.Reservation;
 import esprit.tn.autoloc.Exception.ResourceNotFoundException;
 import esprit.tn.autoloc.Repository.IReservationrepository;
-import esprit.tn.autoloc.web.dto.ReservationMapper;
-import esprit.tn.autoloc.web.dto.ReservationResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

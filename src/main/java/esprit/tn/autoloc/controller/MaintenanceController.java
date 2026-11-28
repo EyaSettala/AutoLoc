@@ -1,4 +1,4 @@
-package esprit.tn.autoloc.web.controller;
+package esprit.tn.autoloc.Controller;
 
 import esprit.tn.autoloc.Entities.Maintenance;
 import esprit.tn.autoloc.Service.IMaintenanceservice;

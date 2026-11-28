@@ -1,9 +1,9 @@
-package esprit.tn.autoloc.web.controller;
+package esprit.tn.autoloc.Controller;
 
+import esprit.tn.autoloc.DTO.ClientRequestDto;
+import esprit.tn.autoloc.DTO.ClientResponseDto;
 import esprit.tn.autoloc.Entities.Client;
 import esprit.tn.autoloc.Service.IClientservice;
-import esprit.tn.autoloc.web.dto.ClientRequestDto;
-import esprit.tn.autoloc.web.dto.ClientResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -29,7 +29,7 @@ public class ClientController {
     @Operation(summary = "Créer un nouveau client")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Client créé"),
-            @ApiResponse(responseCode = "400", description = "Données invalides (nom ou prénom manquant)")
+            @ApiResponse(responseCode = "400", description = "Nom ou prénom manquant")
     })
     public ClientResponseDto create(@Valid @RequestBody ClientRequestDto dto) {
         return clientService.create(dto);
@@ -41,7 +41,8 @@ public class ClientController {
             @ApiResponse(responseCode = "200", description = "Client trouvé"),
             @ApiResponse(responseCode = "404", description = "Client introuvable")
     })
-    public ClientResponseDto findById(@Parameter(description = "Identifiant du client") @PathVariable Long id) {
+    public ClientResponseDto findById(
+            @Parameter(description = "Identifiant du client") @PathVariable Long id) {
         return clientService.findById(id);
     }
 
@@ -71,7 +72,8 @@ public class ClientController {
             @ApiResponse(responseCode = "204", description = "Client supprimé"),
             @ApiResponse(responseCode = "404", description = "Client introuvable")
     })
-    public void deleteById(@Parameter(description = "Identifiant du client") @PathVariable Long id) {
+    public void deleteById(
+            @Parameter(description = "Identifiant du client") @PathVariable Long id) {
         clientService.deleteById(id);
     }
 }

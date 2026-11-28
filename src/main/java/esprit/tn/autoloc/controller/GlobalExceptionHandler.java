@@ -1,4 +1,4 @@
-package esprit.tn.autoloc.web.controller;
+package esprit.tn.autoloc.Controller;
 
 import esprit.tn.autoloc.Exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;

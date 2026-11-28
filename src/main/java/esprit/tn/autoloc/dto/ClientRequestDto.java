@@ -1,4 +1,4 @@
-package esprit.tn.autoloc.web.dto;
+package esprit.tn.autoloc.DTO;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;

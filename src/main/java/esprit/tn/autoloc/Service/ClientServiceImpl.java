@@ -1,11 +1,11 @@
 package esprit.tn.autoloc.Service;
 
+import esprit.tn.autoloc.DTO.ClientMapper;
+import esprit.tn.autoloc.DTO.ClientRequestDto;
+import esprit.tn.autoloc.DTO.ClientResponseDto;
 import esprit.tn.autoloc.Entities.Client;
 import esprit.tn.autoloc.Exception.ResourceNotFoundException;
 import esprit.tn.autoloc.Repository.IClientRepository;
-import esprit.tn.autoloc.web.dto.ClientMapper;
-import esprit.tn.autoloc.web.dto.ClientRequestDto;
-import esprit.tn.autoloc.web.dto.ClientResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,8 +21,7 @@ public class ClientServiceImpl implements IClientservice {
     @Override
     public ClientResponseDto create(ClientRequestDto dto) {
         Client client = clientMapper.toEntity(dto);
-        Client saved = clientRepository.save(client);
-        return clientMapper.toResponseDto(saved);
+        return clientMapper.toResponseDto(clientRepository.save(client));
     }
 
     @Override

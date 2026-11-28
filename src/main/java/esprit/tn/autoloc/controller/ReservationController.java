@@ -1,8 +1,8 @@
-package esprit.tn.autoloc.web.controller;
+package esprit.tn.autoloc.Controller;
 
+import esprit.tn.autoloc.DTO.ReservationResponseDto;
 import esprit.tn.autoloc.Entities.Reservation;
 import esprit.tn.autoloc.Service.IReservationservice;
-import esprit.tn.autoloc.web.dto.ReservationResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -23,7 +23,7 @@ public class ReservationController {
     private final IReservationservice reservationService;
 
     @GetMapping
-    @Operation(summary = "Lister toutes les réservations (avec infos client et véhicule)")
+    @Operation(summary = "Lister toutes les réservations avec infos client et véhicule")
     @ApiResponse(responseCode = "200", description = "Liste retournée avec succès")
     public List<ReservationResponseDto> findAll() {
         return reservationService.findAllDto();
@@ -31,10 +31,7 @@ public class ReservationController {
 
     @GetMapping("/client/{idClient}")
     @Operation(summary = "Lister les réservations d'un client")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Liste retournée avec succès"),
-            @ApiResponse(responseCode = "404", description = "Client introuvable")
-    })
+    @ApiResponse(responseCode = "200", description = "Liste retournée avec succès")
     public List<ReservationResponseDto> findByClient(
             @Parameter(description = "Identifiant du client") @PathVariable Long idClient) {
         return reservationService.findByClientId(idClient);
@@ -46,7 +43,8 @@ public class ReservationController {
             @ApiResponse(responseCode = "200", description = "Réservation trouvée"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
-    public Reservation findById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
+    public Reservation findById(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         return reservationService.findById(id);
     }
 
@@ -68,8 +66,9 @@ public class ReservationController {
             @ApiResponse(responseCode = "404", description = "Réservation introuvable"),
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
-    public Reservation update(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
-                              @RequestBody Reservation reservation) {
+    public Reservation update(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
+            @RequestBody Reservation reservation) {
         return reservationService.update(id, reservation);
     }
 
@@ -80,7 +79,8 @@ public class ReservationController {
             @ApiResponse(responseCode = "204", description = "Réservation supprimée"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
-    public void deleteById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
+    public void deleteById(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         reservationService.deleteById(id);
     }
 }
