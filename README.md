@@ -340,8 +340,6 @@ It provides practical experience in:
 - Software quality and maintainability.
 
 ---
-AutoLoc – Simplifying Vehicle Rental Management Across Agencies. 🚗
 
----
 
 **AutoLoc – Simplifying Vehicle Rental Management Across Agencies.** 🚗
